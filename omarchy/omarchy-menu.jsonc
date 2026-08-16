@@ -1,0 +1,15 @@
+// greycard in the Omarchy menu.
+//
+// Copy these three rows into ~/.config/omarchy/extensions/omarchy-menu.jsonc,
+// inside the outermost braces.
+//
+// Omarchy infers a row's parent from its dotted id, and reusing an existing id
+// overrides it. So the first row turns the built-in Monitors item into a
+// submenu, and the next two become its contents: the editor it used to open,
+// and greycard. Nothing is added to the bar.
+//
+// The `when` condition hides the row on machines that do not have greycard.
+
+  "setup.monitors": {"icon":"󰍹","label":"Monitors"},
+  "setup.monitors.edit": {"icon":"","label":"Configuration","action":"omarchy-launch-config-editor $HOME/.config/hypr/monitors.lua"},
+  "setup.monitors.calibrate": {"icon":"","label":"Calibrate Color","description":"Correct a color cast by eye","when":"command -v greycard","action":"omarchy-launch-or-focus-tui greycard"}
